@@ -1,0 +1,21 @@
+{
+  "default": {
+    "nav-overview": "Übersicht",
+    "nav-accounts": "Konten",
+    "welcome": "Willkommen bei Dream Bank",
+    "logout": "Abmelden"
+  },
+  "login": {
+    "title": "Willkommen zurück bei Dream Bank",
+    "subtitle": "Melden Sie sich an, um Ihre Finanzen zu verwalten",
+    "no-account": "Noch kein Konto? ",
+    "open-today": "Heute eins eröffnen",
+    "email": "E-Mail-Adresse",
+    "password": "Passwort",
+    "password-placeholder": "Geben Sie Ihr Passwort ein",
+    "remember-me": "Angemeldet bleiben",
+    "forgot-password": "Passwort vergessen?",
+    "loading": "Anmeldung läuft...",
+    "submit": "Anmelden"
+  }
+}

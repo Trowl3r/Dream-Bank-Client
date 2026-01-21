@@ -1,0 +1,21 @@
+{
+    "default": {
+        "nav-overview": "Overview",
+        "nav-accounts": "Accounts",
+        "welcome": "Welcome to Dream Bank",
+        "logout": "Logout"   
+    },
+    "login": {
+        "title": "Welcome back to Dream Bank",
+        "subtitle": "Sign in to access your accounts and manage your finances",
+        "no-account": "Don't have an account? ",
+        "open-today": "Open one today",
+        "email": "Email Address",
+        "password": "Password",
+        "password-placeholder": "Enter your password",
+        "remember-me": "Remember Me",
+        "forgot-password": "Forgot password?",
+        "loading": "Signing in...",
+        "submit": "Sign In"
+    }
+}
