@@ -36,7 +36,7 @@ function Login() {
           <AuthCardFooter>
             {t("login.no-account")}
             <Link
-              to="/"
+              to="/register"
               className="font-medium text-teal-600 hover:text-teal-700 hover:underline"
             >
               {t("login.open-today")}

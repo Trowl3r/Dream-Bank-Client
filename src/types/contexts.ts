@@ -1,3 +1,5 @@
+import type { LoginFormData, RegisterFormData } from "./components";
+
 export interface User {
   id: string;
   firstName: string;
@@ -8,9 +10,11 @@ export interface User {
 export interface AuthContextValue {
   user: User | null;
   token: string | null;
-  login: (email: string, password: string) => Promise<void>;
+  loginUser: (data: LoginFormData) => Promise<void>;
+  registerUser: (data: RegisterFormData) => Promise<void>;
   logout: () => void;
   loginError: string | null;
+  registerError: string | null;
   isLoading: boolean;
   isAuthenticated: boolean;
 }

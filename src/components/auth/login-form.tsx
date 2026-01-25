@@ -1,29 +1,35 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Lock, Mail } from "lucide-react";
-import { useEffect } from "react";
+import { ArrowRight, Eye, EyeClosed, Lock, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
+import { FormCheckbox } from "@/components/shared/form-checkbox";
 import { FormErrorAlert } from "@/components/shared/form-error-alert";
 import { TealButton } from "@/components/shared/teal-button";
-import { FormCheckbox } from "@/components/ui/form-checkbox";
 import { FormInput } from "@/components/ui/form-input";
 import useAuth from "@/features/auth/use-auth";
 import type { LoginFormData } from "@/types";
 
 export default function LoginForm() {
-  const { login, isLoading, token, loginError } = useAuth();
+  const { loginUser, isLoading, token, loginError } = useAuth();
+  const [passwordVisible, setPasswordVisible] = useState<boolean>(false);
+
   const navigate = useNavigate();
   const { t } = useTranslation();
+
+  function togglePasswordVisible() {
+    setPasswordVisible(!passwordVisible);
+  }
 
   useEffect(() => {
     if (token) navigate({ to: "/" });
   }, [token, navigate]);
 
   const loginSchema = z.object({
-    email: z.email(),
-    password: z.string().min(5, "Password must be atleast 5 characters"),
+    email: z.email(t("default.email-invalid")),
+    password: z.string().min(5, t("login.password-short")),
   });
 
   const {
@@ -34,11 +40,10 @@ export default function LoginForm() {
     resolver: zodResolver(loginSchema),
   });
 
-  const onSubmit: SubmitHandler<LoginFormData> = async ({
-    email,
-    password,
-  }) => {
-    await login(email, password);
+  const onSubmit: SubmitHandler<LoginFormData> = async (
+    data: LoginFormData,
+  ) => {
+    await loginUser(data);
   };
 
   return (
@@ -54,20 +59,31 @@ export default function LoginForm() {
           error={errors?.email?.message}
           className="pl-10"
         />
-        <Mail className="pointer-events-none absolute left-3 top-[34px] h-4 w-4 text-slate-400" />
+        <Mail className="pointer-events-none absolute left-3 top-[38px] h-4 w-4 text-slate-400" />
       </div>
 
       <div className="relative">
         <FormInput
           id={"password"}
-          type="password"
+          type={passwordVisible ? "text" : "password"}
           label={t("login.password")}
           placeholder={t("login.password-placeholder")}
           {...register("password")}
           error={errors?.password?.message}
           className="pl-10"
         />
-        <Lock className="pointer-events-none absolute left-3 top-[34px] h-4 w-4 text-slate-400" />
+        <Lock className="pointer-events-none absolute left-3 top-[38px] h-4 w-4 text-slate-400" />
+        {passwordVisible ? (
+          <Eye
+            className="cursor-pointer absolute right-3 top-[38px] h-4 w-4 text-slate-400"
+            onClick={togglePasswordVisible}
+          />
+        ) : (
+          <EyeClosed
+            className="cursor-pointer absolute right-3 top-[38px] h-4 w-4 text-slate-400"
+            onClick={togglePasswordVisible}
+          />
+        )}
       </div>
 
       <div className="flex items-center justify-between">
@@ -81,7 +97,6 @@ export default function LoginForm() {
         </button>
       </div>
 
-      {/* TODO: Implement is Loading */}
       <TealButton type="submit" className="w-full" disabled={isLoading}>
         {isLoading ? (
           <span className="flex items-center gap-2">
