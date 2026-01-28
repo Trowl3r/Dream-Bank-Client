@@ -53,7 +53,7 @@ export default function LoginForm() {
         <FormInput
           id={`email`}
           type="email"
-          label={t("login.email")}
+          label={t("default.email")}
           placeholder="you@example.com"
           {...register("email")}
           error={errors?.email?.message}
@@ -66,7 +66,7 @@ export default function LoginForm() {
         <FormInput
           id={"password"}
           type={passwordVisible ? "text" : "password"}
-          label={t("login.password")}
+          label={t("default.password")}
           placeholder={t("login.password-placeholder")}
           {...register("password")}
           error={errors?.password?.message}

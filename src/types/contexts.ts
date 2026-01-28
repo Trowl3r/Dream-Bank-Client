@@ -1,11 +1,4 @@
-import type { LoginFormData, RegisterFormData } from "./components";
-
-export interface User {
-  id: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-}
+import type { LoginFormData, RegisterFormData, User} from "@/types";
 
 export interface AuthContextValue {
   user: User | null;

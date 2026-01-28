@@ -1,3 +1,6 @@
+import type { ReactElement } from "react";
+import type { Account } from "@/types";
+
 export interface LoginFormData {
   email: string;
   password: string;
@@ -35,4 +38,24 @@ export interface FormErrorAlertProps {
   message?: string | null;
   onDismiss?: () => void;
   className?: string;
+}
+
+export interface TotalBalanceCardProps {
+  currency: string;
+  totalBalance: number;
+  percentageChange: number;
+}
+
+export interface DashboardActionProps {
+  icon: ReactElement;
+  onClick: () => void;
+  label: string;
+}
+
+export interface AccountCardProps {
+  account: Account;
+}
+
+export interface AccountListProps {
+  accounts: Account[];
 }

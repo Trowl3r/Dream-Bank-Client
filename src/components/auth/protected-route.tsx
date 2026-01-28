@@ -19,9 +19,9 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
   }
 
   return (
-    <>
+    <div className="min-h-screen bg-slate-50">
       <Navbar />
       {children}
-    </>
+    </div>
   );
 }

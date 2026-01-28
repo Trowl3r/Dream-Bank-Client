@@ -1,7 +1,7 @@
 import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
-import "@/i18n.ts";
+import "@/utils/i18n.ts";
 
 import * as TanStackQueryProvider from "@/integrations/tanstack-query/root-provider.tsx";
 
